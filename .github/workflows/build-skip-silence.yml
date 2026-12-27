@@ -31,14 +31,13 @@ jobs:
           java-version: '21'
           cache: gradle
 
-      - name: Unit tests (skip silence)
+      - name: Unit tests (whole mobile module)
         run: |
           chmod +x gradlew
-          ./gradlew :mobile:testStmobileDebugUnitTest \
-            --tests 'com.newtube.mobile.player.SkipSilenceTest' \
-            --tests 'com.newtube.mobile.player.AudioPreferencesSkipSilenceTest' \
-            --tests 'com.newtube.mobile.player.Media3SkipSilenceTest'
-          grep -h '<testsuite ' mobile/build/test-results/testStmobileDebugUnitTest/TEST-*.xml
+          ./gradlew :mobile:testStmobileDebugUnitTest
+
+      - name: Show skip-silence test results
+        run: grep -h '<testsuite ' mobile/build/test-results/testStmobileDebugUnitTest/TEST-*SkipSilenceTest.xml
 
       - name: Build debug APK
         run: ./gradlew :mobile:assembleStmobileDebug
