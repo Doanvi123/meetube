@@ -34,7 +34,11 @@ jobs:
       - name: Unit tests (skip silence)
         run: |
           chmod +x gradlew
-          ./gradlew :mobile:testStmobileDebugUnitTest --tests '*SkipSilenceTest'
+          ./gradlew :mobile:testStmobileDebugUnitTest \
+            --tests 'com.newtube.mobile.player.SkipSilenceTest' \
+            --tests 'com.newtube.mobile.player.AudioPreferencesSkipSilenceTest' \
+            --tests 'com.newtube.mobile.player.Media3SkipSilenceTest'
+          grep -h '<testsuite ' mobile/build/test-results/testStmobileDebugUnitTest/TEST-*.xml
 
       - name: Build debug APK
         run: ./gradlew :mobile:assembleStmobileDebug
@@ -43,5 +47,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: meetube-skip-silence-debug-apk
-          path: mobile/build/outputs/apk/stmobile/debug/*.apk
+          path: |
+            mobile/build/outputs/apk/stmobile/debug/*.apk
+            mobile/build/outputs/renamed_apks/stmobileDebug/*.apk
           if-no-files-found: error
